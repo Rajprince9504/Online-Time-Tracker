@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Time Tracker</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#4f46e5"/>
+          <path d="M32 14 v18 l12 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>Online Time Tracker</h1>
+      </div>
+      <div class="actions">
+        <button id="exportCsv" title="Export CSV">⬇ Export</button>
+        <button id="clearAll" title="Clear all data">♻ Reset</button>
+        <button id="themeToggle" title="Toggle theme">🌓</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="left card">
+        <h2>Create Task</h2>
+        <div class="form">
+          <input id="taskName" type="text" placeholder="Task name (e.g., Study JS)"/>
+          <input id="taskTag" type="text" placeholder="Tag (e.g., Work, Study)"/>
+          <button id="addTask" class="primary">Add Task</button>
+        </div>
+
+        <div class="filters">
+          <input id="search" type="text" placeholder="Search tasks..."/>
+          <select id="tagFilter">
+            <option value="all">All tags</option>
+          </select>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="main card">
+        <h2>Active Timer</h2>
+        <div id="activeWrap" class="active">
+          <div class="active-row">
+            <div class="active-title">—</div>
+            <div class="active-timer" id="activeTimer">00:00:00</div>
+          </div>
+          <div class="active-controls">
+            <button id="startBtn" class="primary">Start</button>
+            <button id="pauseBtn">Pause</button>
+            <button id="stopBtn">Stop</button>
+          </div>
+          <div class="active-meta">
+            <span id="activeTag">Tag: —</span>
+            <span id="idleStatus">Idle Watch: ON</span>
+          </div>
+        </div>
+
+        <h2 style="margin-top:18px">Today Summary</h2>
+        <div id="todaySummary" class="summary"></div>
+      </section>
+
+      <section class="right card">
+        <h2>Sessions</h2>
+        <div class="sessions-head">
+          <span>Date</span><span>Task</span><span>Tag</span><span>Duration</span>
+        </div>
+        <div id="sessions" class="sessions"></div>
+      </section>
+    </main>
+
+    <footer class="footer">No backend. Everything is saved locally in your browser (localStorage). Auto‑pause on idle.</footer>
+  </div>
+
+  <template id="taskRowTpl">
+    <div class="task-row">
+      <div class="info">
+        <div class="title"></div>
+        <div class="tag"></div>
+      </div>
+      <div class="controls">
+        <button class="small start">▶</button>
+        <button class="small rename">✎</button>
+        <button class="small delete">🗑</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="sessionRowTpl">
+    <div class="session-row">
+      <div class="col date"></div>
+      <div class="col task"></div>
+      <div class="col tag"></div>
+      <div class="col dur"></div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
